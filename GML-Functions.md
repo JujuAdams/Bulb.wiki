@@ -13,7 +13,7 @@ A `bulb_renderer` struct has the following methods:
 
 - `update()`
 - `draw()`
-- `draw_at()`
+- `draw_at(x, y)`
 - `free()`
 
 &nbsp;
