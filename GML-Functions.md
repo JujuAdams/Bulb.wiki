@@ -84,9 +84,9 @@ Frees memory associated with the renderer struct (static + dynamic occluder vert
 
 **Returns:** N/A (`undefined`)
 
-|Name            |Datatype      |Purpose                                                                                                 |
-|----------------|--------------|--------------------------------------------------------------------------------------------------------|
-|`[penumbraSize]`|real          |Penumbra size for the light. Defaults to `0`, no penumbra, creating a hard light source with no penumbra|
+|Name            |Datatype      |Purpose                                                                                |
+|----------------|--------------|---------------------------------------------------------------------------------------|
+|`[penumbraSize]`|real          |Penumbra size for the light. Defaults to `0`, no penumbra, creating a hard light source|
 
 Must be called in all light emitters (i.e. children of `BULB_LIGHT_PARENT`).
 
