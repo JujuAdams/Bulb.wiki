@@ -9,6 +9,8 @@
 |`selfLighting` |boolean       |Whether to use self-lighting. This lets occluding objects get lit up but still cast shadows|
 |`mode`         |integer       |Rendering mode to use, from the `BULB_MODE` enum (see below)                               |
 
+A renderer struct will allocate two vertex buffers and a surface for its use. **Remember to call the `.free()` method when discarding a renderer struct otherwise you will create a memory leak.**
+
 The created struct has the following methods:
 
 <details><summary><code>update()</code></summary>
