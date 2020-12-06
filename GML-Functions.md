@@ -5,7 +5,7 @@
 |Name           |Datatype      |Purpose               |
 |---------------|--------------|----------------------|
 |`camera`       |[camera index](https://docs2.yoyogames.com/source/_build/3_scripting/4_gml_reference/cameras%20and%20display/cameras/index.html)|Camera perspective to use for light rendering|
-|`ambientColour`|integer       |Background "black" colour                                                                  |
+|`ambientColour`|integer       |Colour to use for fully shadowed (unlit) areas                                             |
 |`selfLighting` |boolean       |Whether to use self-lighting. This lets occluding objects get lit up but still cast shadows|
 |`mode`         |integer       |Rendering mode to use, from the `BULB_MODE` enum (see below)                               |
 
