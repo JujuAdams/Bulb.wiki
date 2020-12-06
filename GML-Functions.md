@@ -13,7 +13,7 @@ A renderer struct will allocate two vertex buffers and a surface for its use. **
 
 The created struct has the following methods:
 
-<details><summary><code>update()</code></summary>
+<details><summary><code>.update()</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
@@ -27,7 +27,7 @@ Updates the internal lighting/shadow surface for the renderer struct.
 &nbsp;
 </details>
 
-<details><summary><code>draw()</code></summary>
+<details><summary><code>.draw()</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
@@ -41,7 +41,7 @@ Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
 &nbsp;
 </details>
 
-<details><summary><code>draw_at(x, y)</code></summary>
+<details><summary><code>.draw_at(x, y)</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
@@ -56,7 +56,7 @@ Draws the lighting/shadow surface at the given coordinates.
 &nbsp;
 </details>
 
-<details><summary><code>free()</code></summary>
+<details><summary><code>.free()</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
