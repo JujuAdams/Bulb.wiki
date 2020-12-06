@@ -107,4 +107,4 @@ Sets the current instance as an occluder. Please remember that all occluders mus
 |`x2`|real          |x-coordinate of the second vertex of the edge|
 |`y2`|real          |y-coordinate of the second vertex of the edge|
 
-Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in the scope of an occluder ([see above]()).
+Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in the scope of an occluder ([see above](GML-Functions#bulb_set_as_occluder)).
