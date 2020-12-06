@@ -35,6 +35,8 @@ Updates the internal lighting/shadow surface for the renderer struct.
 |None|        |       |
 
 Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
+
+&nbsp;
 </details>
 
 <details><summary><code>draw_at(x, y)</code></summary>
@@ -48,6 +50,8 @@ Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
 |`y` |real    |Worldspace y-coordinate to draw at|
 
 Draws the lighting/shadow surface at the given coordinates.
+
+&nbsp;
 </details>
 
 <details><summary><code>free()</code></summary>
@@ -60,6 +64,8 @@ Draws the lighting/shadow surface at the given coordinates.
 |None|        |       |
 
 Frees memory associated with the renderer struct (static + dynamic occluder vertex buffer, lighting/shadow surface).
+
+&nbsp;
 </details>
 
 &nbsp;
