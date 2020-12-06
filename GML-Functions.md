@@ -1,4 +1,4 @@
-### `bulb_renderer(camera, ambientColour, selfLighting, mode)` **constructor**
+### `bulb_renderer(camera, ambientColour, selfLighting, mode)` ***constructor***
 
 **Returns:** `bulb_renderer` struct
 
