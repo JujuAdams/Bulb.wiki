@@ -1,6 +1,6 @@
 ### `bulb_renderer(camera, ambientColour, selfLighting, mode)` ***constructor***
 
-**Returns:** `bulb_renderer` struct
+**Constructor returns:** `bulb_renderer` struct
 
 |Name           |Datatype      |Purpose               |
 |---------------|--------------|----------------------|
