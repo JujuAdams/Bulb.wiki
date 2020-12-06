@@ -90,7 +90,7 @@ Frees memory associated with the renderer struct (static + dynamic occluder vert
 
 Must be called in all light emitters (i.e. children of `BULB_LIGHT_PARENT`).
 
-Penumbra size should be smaller than the smallest occluding instance. Penumbras will only be drawn in the [`BULB_MODE.SOFT_BM_ADD`]() mode, otherwise shadows will always be hard.
+Penumbra size should be smaller than the smallest occluding instance. Penumbras will only be drawn in the [`BULB_MODE.SOFT_BM_ADD`](GML-Functions#bulb_renderercamera-ambientcolour-selflighting-mode-constructor) mode, otherwise shadows will always be hard.
 
 &nbsp;
 
