@@ -11,6 +11,14 @@
 
 A renderer struct will allocate two vertex buffers and a surface for its use. **Remember to call the `.free()` method when discarding a renderer struct otherwise you will create a memory leak.**
 
+The `BULB_MODE` enum contains the following elements:
+
+|Name          |                                                                                  |
+|--------------|----------------------------------------------------------------------------------|
+|`.HARD_BM_ADD`|Basic hard shadows with z-buffer stenciling, using the typical `bm_add` blend mode|
+|`.HARD_BM_MAX`|As above, but using `bm_max` to reduce bloom                                      |
+|`.SOFT_BM_ADD`|Soft shadows using `bm_add`. *N.B. This mode isn't compatible with self lighting* |
+
 The created struct has the following methods:
 
 <details><summary><code>.update()</code></summary>
