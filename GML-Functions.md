@@ -88,7 +88,7 @@ Frees memory associated with the renderer struct (static + dynamic occluder vert
 |----------------|--------------|---------------------------------------------------------------------------------------|
 |`[penumbraSize]`|real          |Penumbra size for the light. Defaults to `0`, no penumbra, creating a hard light source|
 
-Must be called in all light emitters (i.e. children of `BULB_LIGHT_PARENT`).
+Must be called in all light emitters (i.e. children of `BULB_LIGHT_PARENT`) in their Create event.
 
 Penumbra size should be smaller than the smallest occluding instance. Penumbras will only be drawn in the [`BULB_MODE.SOFT_BM_ADD`](GML-Functions#bulb_renderercamera-ambientcolour-selflighting-mode-constructor) mode, otherwise shadows will always be hard.
 
@@ -102,7 +102,7 @@ Penumbra size should be smaller than the smallest occluding instance. Penumbras 
 |----|--------|-------|
 |None|        |       |
 
-Sets the current instance as an occluder. Please remember that all occluders must be a child object of either `BULB_STATIC_OCCLUDER_PARENT` or `BULB_DYNAMIC_OCCLUDER_PARENT` to be appropriately handled by Bulb.
+Must be called in all light occluders in their Create event. Please remember that all occluders must be a child object of either `BULB_STATIC_OCCLUDER_PARENT` or `BULB_DYNAMIC_OCCLUDER_PARENT` to be appropriately handled by Bulb.
 
 &nbsp;
 
