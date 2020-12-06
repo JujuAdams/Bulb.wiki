@@ -9,12 +9,58 @@
 |`selfLighting` |boolean       |Whether to use self-lighting. This lets occluding objects get lit up but still cast shadows|
 |`mode`         |integer       |Rendering mode to use, from the `BULB_MODE` enum (see below)                               |
 
-A `bulb_renderer` struct has the following methods:
+The created struct has the following methods:
 
-- `update()`
-- `draw()`
-- `draw_at(x, y)`
-- `free()`
+<details><summary><code>update()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Updates the internal lighting/shadow surface for the renderer struct.
+
+&nbsp;
+</details>
+
+<details><summary><code>draw()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
+</details>
+
+<details><summary><code>draw_at(x, y)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose                           |
+|----|--------|----------------------------------|
+|`x` |real    |Worldspace x-coordinate to draw at|
+|`y` |real    |Worldspace y-coordinate to draw at|
+
+Draws the lighting/shadow surface at the given coordinates.
+</details>
+
+<details><summary><code>free()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Frees memory associated with the renderer struct (static + dynamic occluder vertex buffer, lighting/shadow surface).
+</details>
 
 &nbsp;
 
