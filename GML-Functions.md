@@ -92,7 +92,7 @@ Penumbra size should be smaller than the smallest occluding instance. Penumbras 
 |----|--------|-------|
 |None|        |       |
 
-Sets the current instance as an occluder. Please remember that 
+Sets the current instance as an occluder. Please remember that all occluders must be a child object of either `BULB_STATIC_OCCLUDER_PARENT` or `BULB_DYNAMIC_OCCLUDER_PARENT` to be appropriately handled by Bulb.
 
 &nbsp;
 
@@ -102,7 +102,9 @@ Sets the current instance as an occluder. Please remember that
 
 |Name|Datatype      |Purpose                                      |
 |----|--------------|---------------------------------------------|
-|`x1`|real          |x-coordinate of the first vertex of the edge|
-|`y1`|real          |y-coordinate of the first vertex of the edge|
+|`x1`|real          |x-coordinate of the first vertex of the edge |
+|`y1`|real          |y-coordinate of the first vertex of the edge |
 |`x2`|real          |x-coordinate of the second vertex of the edge|
 |`y2`|real          |y-coordinate of the second vertex of the edge|
+
+Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in the scope of an occluder ([see above]()).
