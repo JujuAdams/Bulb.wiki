@@ -13,7 +13,7 @@ A renderer struct will allocate two vertex buffers and a surface for its use. **
 
 The `BULB_MODE` enum contains the following elements:
 
-|Name          |                                                                                  |
+|Name          |Functionality                                                                     |
 |--------------|----------------------------------------------------------------------------------|
 |`.HARD_BM_ADD`|Basic hard shadows with z-buffer stenciling, using the typical `bm_add` blend mode|
 |`.HARD_BM_MAX`|As above, but using `bm_max` to reduce bloom                                      |
