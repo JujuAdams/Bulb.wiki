@@ -17,7 +17,7 @@ The `BULB_MODE` enum contains the following elements:
 |--------------|----------------------------------------------------------------------------------|
 |`.HARD_BM_ADD`|Basic hard shadows with z-buffer stenciling, using the typical `bm_add` blend mode|
 |`.HARD_BM_MAX`|As above, but using `bm_max` to reduce bloom                                      |
-|`.SOFT_BM_ADD`|Soft shadows using `bm_add`. *N.B. This mode isn't compatible with self lighting* |
+|`.SOFT_BM_ADD`|Soft shadows using `bm_add`. *N.B. This mode isn't compatible with self-lighting* |
 
 The created struct has the following methods (click to expand):
 
