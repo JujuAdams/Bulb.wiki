@@ -8,4 +8,4 @@
 
 [Setting Up](Setting-Up)
 
-[GML Functions](https://github.com/JujuAdams/scribble/wiki/GML-Functions)
+[GML Functions](GML-Functions)
