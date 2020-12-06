@@ -88,6 +88,8 @@ Frees memory associated with the renderer struct (static + dynamic occluder vert
 |----------------|--------------|--------------------------------------------------------------------------------------------------------|
 |`[penumbraSize]`|real          |Penumbra size for the light. Defaults to `0`, no penumbra, creating a hard light source with no penumbra|
 
+Must be called in all light emitters (i.e. children of `BULB_LIGHT_PARENT`).
+
 Penumbra size should be smaller than the smallest occluding instance. Penumbras will only be drawn in the [`BULB_MODE.SOFT_BM_ADD`]() mode, otherwise shadows will always be hard.
 
 &nbsp;
