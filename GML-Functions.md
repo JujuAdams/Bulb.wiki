@@ -1,4 +1,4 @@
-### `bulb_renderer(camera, ambientColour, selfLighting, mode)` ***constructor***
+### `bulb_renderer(camera, ambientColour, selfLighting, smooth, mode)` ***constructor***
 
 **Constructor returns:** `bulb_renderer` struct
 
@@ -7,6 +7,7 @@
 |`camera`       |[camera index](https://docs2.yoyogames.com/source/_build/3_scripting/4_gml_reference/cameras%20and%20display/cameras/index.html)|Camera perspective to use for light rendering|
 |`ambientColour`|integer       |Colour to use for fully shadowed (unlit) areas                                             |
 |`selfLighting` |boolean       |Whether to use self-lighting. This lets occluding objects get lit up but still cast shadows|
+|`smooth`       |boolean       |Whether to render lights with texture filtering on, smoothing out the resulting image      |
 |`mode`         |integer       |Rendering mode to use, from the `BULB_MODE` enum (see below)                               |
 
 A renderer struct will allocate two vertex buffers and a surface for its use. **Remember to call the `.free()` method when discarding a renderer struct otherwise you will create a memory leak.**
