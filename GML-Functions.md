@@ -10,7 +10,11 @@
 |`smooth`       |boolean       |Whether to render lights with texture filtering on, smoothing out the resulting image      |
 |`mode`         |integer       |Rendering mode to use, from the `BULB_MODE` enum (see below)                               |
 
-A renderer struct will allocate two vertex buffers and a surface for its use. **Remember to call the `.free()` method when discarding a renderer struct otherwise you will create a memory leak.**
+A renderer struct will allocate two vertex buffers and a surface for its use.
+
+**Remember to call the `.free()` method when discarding a renderer struct otherwise you will create a memory leak.**
+
+**You must discard and rebuild your renderer when changing rooms.**
 
 The `BULB_MODE` enum contains the following elements:
 
