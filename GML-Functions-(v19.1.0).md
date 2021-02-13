@@ -57,7 +57,7 @@ Updates the internal lighting/shadow surface for the renderer struct using the p
 &nbsp;
 </details>
 
-<details><summary><code>.Draw(x, y)</code></summary>
+<details><summary><code>.Draw(x, y, [width], [height])</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
