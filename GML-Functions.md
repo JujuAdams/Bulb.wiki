@@ -8,7 +8,7 @@
 |`mode`         |integer |Rendering mode to use, from the `BULB_MODE` enum (see below)                         |
 |`smooth`       |boolean |Whether to render lights with texture filtering on, smoothing out the resulting image|
 
-A renderer struct will allocate two vertex buffers and a surface for its use.
+A renderer struct will allocate three vertex buffers and a surface for its use.
 
 **Remember to call the `.Free()` method when discarding a renderer struct otherwise you will create a memory leak.**
 
@@ -26,6 +26,23 @@ The `BULB_MODE` enum contains the following elements:
 
 The created struct has the following methods (click to expand):
 
+<details><summary><code>.Update(viewLeft, viewTop, viewWidth, viewHeight)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name      |Datatype|Purpose                                                  |
+|----------|--------|---------------------------------------------------------|
+|viewLeft  |real    |x-coordinate of the top-left corner of the rendering area|
+|viewTop   |real    |y-coordinate of the top-left corner of the rendering area|
+|viewWidth |real    |Width of the rendering area                              |
+|viewHeight|real    |Height of the rendering area                             |
+
+Updates the internal lighting/shadow surface for the renderer struct.
+
+&nbsp;
+</details>
+
 <details><summary><code>.UpdateFromCamera(camera)</code></summary>
 &nbsp;
 
@@ -33,38 +50,26 @@ The created struct has the following methods (click to expand):
 
 |Name|Datatype|Purpose|
 |----|--------|-------|
-|None|        |       |
+|camera|[camera index](https://docs2.yoyogames.com/source/_build/3_scripting/4_gml_reference/cameras%20and%20display/cameras/index.html)|Camera to use to define the light rendering area|
 
-Updates the internal lighting/shadow surface for the renderer struct.
-
-&nbsp;
-</details>
-
-<details><summary><code>.Update(viewLeft, viewTop, viewWidth, viewHeight)</code></summary>
-&nbsp;
-
-**Returns:** N/A (`undefined`)
-
-|Name|Datatype|Purpose|
-|----|--------|-------|
-|None|        |       |
-
-Updates the internal lighting/shadow surface for the renderer struct.
+Updates the internal lighting/shadow surface for the renderer struct using the position and dimensions of the provided camera's viewport.
 
 &nbsp;
 </details>
 
-<details><summary><code>.Draw(x, y)</code></summary>
+<details><summary><code>.Draw(x, y, [width], [height])</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
 
-|Name|Datatype|Purpose                           |
-|----|--------|----------------------------------|
-|`x` |real    |Worldspace x-coordinate to draw at|
-|`y` |real    |Worldspace y-coordinate to draw at|
+|Name      |Datatype|Purpose                                                                                                      |
+|----------|--------|-------------------------------------------------------------------------------------------------------------|
+|`x`       |real    |x-coordinate to draw at                                                                                      |
+|`y`       |real    |y-coordinate to draw at                                                                                      |
+|`[width]` |real    |Stretched width of the drawn lighting surface. Defaults to no stretching, using the surface's natural width  |
+|`[height]`|real    |Stretched height of the drawn lighting surface. Defaults to no stretching, using the surface's natural height|
 
-Draws the lighting/shadow surface at the given coordinates.
+Draws the lighting/shadow surface at the given coordinates, and stretched if desired.
 
 &nbsp;
 </details>
@@ -72,18 +77,16 @@ Draws the lighting/shadow surface at the given coordinates.
 <details><summary><code>.GetSurface()</code></summary>
 &nbsp;
 
-**Returns:** N/A (`undefined`)
+**Returns:** Surface, the lighting surface currently being used by this renderer
 
 |Name|Datatype|Purpose|
 |----|--------|-------|
 |None|        |       |
-
-Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
 
 &nbsp;
 </details>
 
-<details><summary><code>.ClearStaticOccluders()</code></summary>
+<details><summary><code>.RefreshStaticOccluders()</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
@@ -92,7 +95,7 @@ Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
 |----|--------|-------|
 |None|        |       |
 
-Frees memory associated with the renderer struct (static + dynamic occluder vertex buffer, lighting/shadow surface).
+Refreshes this renderer's [static occluders](GML-Functions#bulbstaticoccluderrenderer-constructor), causing the renderer's output to reflect any changes made to its static occluders.
 
 &nbsp;
 </details>
@@ -106,7 +109,7 @@ Frees memory associated with the renderer struct (static + dynamic occluder vert
 |----|--------|-------|
 |None|        |       |
 
-Frees memory associated with the renderer struct (static + dynamic occluder vertex buffer, lighting/shadow surface).
+Frees memory associated with the renderer struct (vertex buffers and a surface).
 
 &nbsp;
 </details>
@@ -125,6 +128,10 @@ Frees memory associated with the renderer struct (static + dynamic occluder vert
 |`x`       |real                                                                       |Whether to render lights with texture filtering on, smoothing out the resulting image|
 |`y`       |real                                                                       |Whether to render lights with texture filtering on, smoothing out the resulting image|
 
+When created, a `BulbLight` will be added to the given renderer. A light can be added (and removed) from multiple renderers as you see fit.
+
+**Please note** that you must maintain a reference to a created `BulbLight` yourself. Bulb tracks lights using a **weak reference** such that when you discard the reference to the light, the light is also automatically removed from the renderer. This makes memory management a lot safer, but does require that you keep your own strong reference to keep a light alive.
+
 The created struct has the following methods (click to expand):
 
 <details><summary><code>.AddToRenderer(renderer)</code></summary>
@@ -132,9 +139,9 @@ The created struct has the following methods (click to expand):
 
 **Returns:** N/A (`undefined`)
 
-|Name      |Datatype                                                                   |Purpose                                                                              |
-|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+|Name      |Datatype                                                                   |Purpose                      |
+|----------|---------------------------------------------------------------------------|-----------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to add this light to|
 
 &nbsp;
 </details>
@@ -144,50 +151,9 @@ The created struct has the following methods (click to expand):
 
 **Returns:** N/A (`undefined`)
 
-|Name      |Datatype                                                                   |Purpose                                                                              |
-|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
-
-&nbsp;
-</details>
-
-&nbsp;
-
-### `BulbStaticOccluder(renderer)` ***constructor***
-
-**Constructor returns:** `BulbStaticOccluder` struct
-
-|Name      |Datatype                                                                   |Purpose                                                                              |
-|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
-
-The created struct has the following methods (click to expand):
-
-<details><summary><code>.AddEdge(x1, y1, x2, y2)</code></summary>
-&nbsp;
-
-**Returns:** N/A (`undefined`)
-
-|Name|Datatype      |Purpose                                      |
-|----|--------------|---------------------------------------------|
-|`x1`|real          |x-coordinate of the first vertex of the edge |
-|`y1`|real          |y-coordinate of the first vertex of the edge |
-|`x2`|real          |x-coordinate of the second vertex of the edge|
-|`y2`|real          |y-coordinate of the second vertex of the edge|
-
-Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in the scope of an occluder ([see `bulb_set_as_occluder()`](GML-Functions#bulb_set_as_occluder)).
-
-&nbsp;
-</details>
-
-<details><summary><code>.AddToRenderer(renderer)</code></summary>
-&nbsp;
-
-**Returns:** N/A (`undefined`)
-
-|Name      |Datatype                                                                   |Purpose                                                                              |
-|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+|Name      |Datatype                                                                   |Purpose                            |
+|----------|---------------------------------------------------------------------------|-----------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to removed this light from|
 
 &nbsp;
 </details>
@@ -202,6 +168,10 @@ Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in
 |----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 |`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
 
+When created, a `BulbDynamicOccluder` will be added to the given renderer. An occluder can be added (and removed) from multiple renderers as you see fit.
+
+**Please note** that you must maintain a reference to a created `BulbDynamicOccluder` yourself. Bulb tracks occluders using a **weak reference** such that when you discard the reference to the occluder, the occluder is also automatically removed from the renderer. This makes memory management a lot safer, but does require that you keep your own strong reference to keep an occluder alive.
+
 The created struct has the following methods (click to expand):
 
 <details><summary><code>.AddEdge(x1, y1, x2, y2)</code></summary>
@@ -216,7 +186,7 @@ The created struct has the following methods (click to expand):
 |`x2`|real          |x-coordinate of the second vertex of the edge|
 |`y2`|real          |y-coordinate of the second vertex of the edge|
 
-Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in the scope of an occluder ([see `bulb_set_as_occluder()`](GML-Functions#bulb_set_as_occluder)).
+Adds an occlusion edge (a shadow-casting line) to the occluder.
 
 &nbsp;
 </details>
@@ -230,6 +200,8 @@ Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in
 |----|--------|-------|
 |None|        |       |
 
+Removes all edges from the occluder and prepares it for redefinition.
+
 &nbsp;
 </details>
 
@@ -238,9 +210,9 @@ Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in
 
 **Returns:** N/A (`undefined`)
 
-|Name      |Datatype                                                                   |Purpose                                                                              |
-|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+|Name      |Datatype                                                                   |Purpose                         |
+|----------|---------------------------------------------------------------------------|--------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to add this occluder to|
 
 &nbsp;
 </details>
@@ -250,9 +222,88 @@ Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in
 
 **Returns:** N/A (`undefined`)
 
+|Name      |Datatype                                                                   |Purpose                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to remove this occluder from|
+
+Manually removing an occluder from a renderer is a relatively slow process and should be avoided where possible.
+
+&nbsp;
+</details>
+
+&nbsp;
+
+### `BulbStaticOccluder(renderer)` ***constructor***
+
+**Constructor returns:** `BulbStaticOccluder` struct
+
 |Name      |Datatype                                                                   |Purpose                                                                              |
 |----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 |`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+When created, a `BulbStaticOccluder` will be added to the given renderer. An occluder can be added (and removed) from multiple renderers as you see fit.
+
+**Please note** that you must maintain a reference to a created `BulbStaticOccluder` yourself. Bulb tracks occluders using a **weak reference** such that when you discard the reference to the occluder, the occluder is also automatically removed from the renderer. This makes memory management a lot safer, but does require that you keep your own strong reference to keep an occluder alive.
+
+The created struct has the following methods (click to expand):
+
+<details><summary><code>.AddEdge(x1, y1, x2, y2)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype      |Purpose                                      |
+|----|--------------|---------------------------------------------|
+|`x1`|real          |x-coordinate of the first vertex of the edge |
+|`y1`|real          |y-coordinate of the first vertex of the edge |
+|`x2`|real          |x-coordinate of the second vertex of the edge|
+|`y2`|real          |y-coordinate of the second vertex of the edge|
+
+Adds an occlusion edge (a shadow-casting line) to the occluder.
+
+&nbsp;
+</details>
+
+<details><summary><code>.ClearEdges()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Removes all edges from the occluder and prepares it for redefinition.
+
+&nbsp;
+</details>
+
+<details><summary><code>.AddToRenderer(renderer)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name      |Datatype                                                                   |Purpose                         |
+|----------|---------------------------------------------------------------------------|--------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to add this occluder to|
+
+**Please note** that adding a static occluder will not affect a renderer's output until [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) is called for that renderer.
+
+&nbsp;
+</details>
+
+<details><summary><code>.RemoveFromRenderer(renderer)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name      |Datatype                                                                   |Purpose                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to remove this occluder from|
+
+Manually removing an occluder from a renderer is a relatively slow process and should be avoided where possible.
+
+**Please note** that removing a static occluder will not affect a renderer's output until [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) is called for that renderer.
 
 &nbsp;
 </details>
