@@ -1,32 +1,32 @@
-### `bulb_renderer(camera, ambientColour, selfLighting, smooth, mode)` ***constructor***
+### `BulbRenderer(ambientColour, mode, smooth)` ***constructor***
 
-**Constructor returns:** `bulb_renderer` struct
+**Constructor returns:** `BulbRenderer` struct
 
-|Name           |Datatype      |Purpose               |
-|---------------|--------------|----------------------|
-|`camera`       |[camera index](https://docs2.yoyogames.com/source/_build/3_scripting/4_gml_reference/cameras%20and%20display/cameras/index.html)|Camera perspective to use for light rendering|
-|`ambientColour`|integer       |Colour to use for fully shadowed (unlit) areas                                             |
-|`selfLighting` |boolean       |Whether to use self-lighting. This lets occluding objects get lit up but still cast shadows|
-|`smooth`       |boolean       |Whether to render lights with texture filtering on, smoothing out the resulting image      |
-|`mode`         |integer       |Rendering mode to use, from the `BULB_MODE` enum (see below)                               |
+|Name           |Datatype|Purpose                                                                              |
+|---------------|--------|-------------------------------------------------------------------------------------|
+|`ambientColour`|integer |Colour to use for fully shadowed (unlit) areas                                       |
+|`mode`         |integer |Rendering mode to use, from the `BULB_MODE` enum (see below)                         |
+|`smooth`       |boolean |Whether to render lights with texture filtering on, smoothing out the resulting image|
 
 A renderer struct will allocate two vertex buffers and a surface for its use.
 
-**Remember to call the `.free()` method when discarding a renderer struct otherwise you will create a memory leak.**
+**Remember to call the `.Free()` method when discarding a renderer struct otherwise you will create a memory leak.**
 
 **You must discard and rebuild your renderer when changing rooms.**
 
 The `BULB_MODE` enum contains the following elements:
 
-|Name          |Functionality                                                                     |
-|--------------|----------------------------------------------------------------------------------|
-|`.HARD_BM_ADD`|Basic hard shadows with z-buffer stenciling, using the typical `bm_add` blend mode|
-|`.HARD_BM_MAX`|As above, but using `bm_max` to reduce bloom                                      |
-|`.SOFT_BM_ADD`|Soft shadows using `bm_add`   *N.B. This mode isn't compatible with self-lighting*|
+|Name                       |Functionality                                                                     |
+|---------------------------|----------------------------------------------------------------------------------|
+|`.HARD_BM_ADD`             |Basic hard shadows with z-buffer stenciling, using the typical `bm_add` blend mode|
+|`.HARD_BM_ADD_SELFLIGHTING`|As above, but allowing occluding objects get lit up but still cast shadows        |
+|`.HARD_BM_MAX`             |As above, but using `bm_max` to reduce bloom                                      |
+|`.HARD_BM_MAX_SELFLIGHTING`|As above, but using `bm_max` to reduce bloom                                      |
+|`.SOFT_BM_ADD`             |Soft shadows using `bm_add`                                                       |
 
 The created struct has the following methods (click to expand):
 
-<details><summary><code>.update()</code></summary>
+<details><summary><code>.UpdateFromCamera(camera)</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
@@ -40,7 +40,7 @@ Updates the internal lighting/shadow surface for the renderer struct.
 &nbsp;
 </details>
 
-<details><summary><code>.draw()</code></summary>
+<details><summary><code>.Update(viewLeft, viewTop, viewWidth, viewHeight)</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
@@ -49,12 +49,12 @@ Updates the internal lighting/shadow surface for the renderer struct.
 |----|--------|-------|
 |None|        |       |
 
-Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
+Updates the internal lighting/shadow surface for the renderer struct.
 
 &nbsp;
 </details>
 
-<details><summary><code>.draw_at(x, y)</code></summary>
+<details><summary><code>.Draw(x, y)</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
@@ -69,7 +69,21 @@ Draws the lighting/shadow surface at the given coordinates.
 &nbsp;
 </details>
 
-<details><summary><code>.free()</code></summary>
+<details><summary><code>.GetSurface()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
+
+&nbsp;
+</details>
+
+<details><summary><code>.Free()</code></summary>
 &nbsp;
 
 **Returns:** N/A (`undefined`)
