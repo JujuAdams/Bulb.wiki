@@ -1,6 +1,6 @@
 <h1 align="center">The Bulb Wiki</h1>
 
-<p align="center">v19.1.0</p>
+<p align="center">v20.0.0</p>
 
 &nbsp;
 
