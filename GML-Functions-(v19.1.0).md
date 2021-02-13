@@ -128,6 +128,10 @@ Frees memory associated with the renderer struct (vertex buffers and a surface).
 |`x`       |real                                                                       |Whether to render lights with texture filtering on, smoothing out the resulting image|
 |`y`       |real                                                                       |Whether to render lights with texture filtering on, smoothing out the resulting image|
 
+When created, a `BulbLight` will be added to the given renderer. A light can be added (and removed) from multiple renderers as you see fit.
+
+**Please note** that you must maintain a reference to a created `BulbLight` yourself. Bulb tracks lights using a **weak reference** such that when you discard the reference to the light, the light is also automatically removed from the renderer. This makes memory management a lot safer, but does require that you keep your own strong reference to keep a light alive.
+
 The created struct has the following methods (click to expand):
 
 <details><summary><code>.AddToRenderer(renderer)</code></summary>
@@ -135,9 +139,9 @@ The created struct has the following methods (click to expand):
 
 **Returns:** N/A (`undefined`)
 
-|Name      |Datatype                                                                   |Purpose                                                                              |
-|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+|Name      |Datatype                                                                   |Purpose                      |
+|----------|---------------------------------------------------------------------------|-----------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to add this light to|
 
 &nbsp;
 </details>
@@ -163,6 +167,10 @@ The created struct has the following methods (click to expand):
 |Name      |Datatype                                                                   |Purpose                                                                              |
 |----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 |`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+When created, a `BulbStaticOccluder` will be added to the given renderer. An occluder can be added (and removed) from multiple renderers as you see fit.
+
+**Please note** that you must maintain a reference to a created `BulbStaticOccluder` yourself. Bulb tracks occluders using a **weak reference** such that when you discard the reference to the occluder, the occluder is also automatically removed from the renderer. This makes memory management a lot safer, but does require that you keep your own strong reference to keep an occluder alive.
 
 The created struct has the following methods (click to expand):
 
@@ -204,6 +212,10 @@ Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in
 |Name      |Datatype                                                                   |Purpose                                                                              |
 |----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 |`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+When created, a `BulbDynamicOccluder` will be added to the given renderer. An occluder can be added (and removed) from multiple renderers as you see fit.
+
+**Please note** that you must maintain a reference to a created `BulbDynamicOccluder` yourself. Bulb tracks occluders using a **weak reference** such that when you discard the reference to the occluder, the occluder is also automatically removed from the renderer. This makes memory management a lot safer, but does require that you keep your own strong reference to keep an occluder alive.
 
 The created struct has the following methods (click to expand):
 
