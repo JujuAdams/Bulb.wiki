@@ -16,13 +16,13 @@ A renderer struct will allocate three vertex buffers and a surface for its use.
 
 The `BULB_MODE` enum contains the following elements:
 
-|Name                       |Functionality                                                                     |
-|---------------------------|----------------------------------------------------------------------------------|
-|`.HARD_BM_ADD`             |Basic hard shadows with z-buffer stenciling, using the typical `bm_add` blend mode|
-|`.HARD_BM_ADD_SELFLIGHTING`|As above, but allowing occluding objects get lit up but still cast shadows        |
-|`.HARD_BM_MAX`             |As above, but using `bm_max` to reduce bloom                                      |
-|`.HARD_BM_MAX_SELFLIGHTING`|As above, but using `bm_max` to reduce bloom                                      |
-|`.SOFT_BM_ADD`             |Soft shadows using `bm_add`                                                       |
+|Name                       |Functionality                                                                       |
+|---------------------------|------------------------------------------------------------------------------------|
+|`.HARD_BM_ADD`             |Basic hard shadows with z-buffer stenciling, using the typical `bm_add` blend mode  |
+|`.HARD_BM_ADD_SELFLIGHTING`|As above, but allowing occluding objects to be internally lit but still cast shadows|
+|`.HARD_BM_MAX`             |As above, but using `bm_max` to reduce bloom                                        |
+|`.HARD_BM_MAX_SELFLIGHTING`|As above, but using `bm_max` to reduce bloom                                        |
+|`.SOFT_BM_ADD`             |Soft shadows using `bm_add`                                                         |
 
 The created struct has the following methods (click to expand):
 
@@ -243,7 +243,12 @@ Manually removing an occluder from a renderer is a relatively slow process and s
 
 When created, a `BulbStaticOccluder` will be added to the given renderer. An occluder can be added (and removed) from multiple renderers as you see fit.
 
-Static occluder differ from [dynamic occluders]() insofar that their position, rotation, and scaling are not updated until [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) is called for their parent renderer. Static occluders are therefore much faster than dynamic occluders, but are better suited to use for unmoving objects such as walls and obstacles.
+Static occluder differ from [dynamic occluders]() insofar that their position, rotation, and scaling are only updated
+
+1. When the renderer performs its very first update
+2. When [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) is called for the renderer.
+
+Static occluders are therefore much more performant than dynamic occluders, but are better suited to use for unmoving objects such as walls and obstacles.
 
 **Please note** that you must maintain a reference to a created `BulbStaticOccluder` yourself. Bulb tracks occluders using a **weak reference** such that when you discard the reference to the occluder, the occluder is also automatically removed from the renderer. This makes memory management a lot safer, but does require that you keep your own strong reference to keep an occluder alive.
 
