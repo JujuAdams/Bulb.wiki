@@ -205,6 +205,7 @@ The created struct has the following public member variables:
 
 |Variable     |Datatype|Purpose                                                                        |
 |-------------|--------|-------------------------------------------------------------------------------|
+|`visible`    |boolean |Whether to draw the occluder at all                                            |
 |`x`          |real    |x-position of the occluder                                                     |
 |`y`          |real    |x-position of the occluder                                                     |
 |`xscale`     |real    |Horizontal scaling of the occluder's edges, relative to its position           |
