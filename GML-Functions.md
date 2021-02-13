@@ -83,6 +83,20 @@ Draws the lighting/shadow surface to the camera's coordinates (in worldspace).
 &nbsp;
 </details>
 
+<details><summary><code>.ClearStaticOccluders()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Frees memory associated with the renderer struct (static + dynamic occluder vertex buffer, lighting/shadow surface).
+
+&nbsp;
+</details>
+
 <details><summary><code>.Free()</code></summary>
 &nbsp;
 
