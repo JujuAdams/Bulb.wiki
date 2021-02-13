@@ -113,33 +113,58 @@ Frees memory associated with the renderer struct (static + dynamic occluder vert
 
 &nbsp;
 
-### `bulb_set_as_light([penumbraSize])`
+### `BulbLight(renderer, sprite, image, x, y)` ***constructor***
+
+**Constructor returns:** `BulbLight` struct
+
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+|`sprite`  |[sprite index]()                                                           |Rendering mode to use, from the `BULB_MODE` enum (see below)                         |
+|`image`   |real                                                                       |Whether to render lights with texture filtering on, smoothing out the resulting image|
+|`x`       |real                                                                       |Whether to render lights with texture filtering on, smoothing out the resulting image|
+|`y`       |real                                                                       |Whether to render lights with texture filtering on, smoothing out the resulting image|
+
+The created struct has the following methods (click to expand):
+
+<details><summary><code>.AddToRenderer(renderer)</code></summary>
+&nbsp;
 
 **Returns:** N/A (`undefined`)
 
-|Name            |Datatype      |Purpose                                                                                |
-|----------------|--------------|---------------------------------------------------------------------------------------|
-|`[penumbraSize]`|real          |Penumbra size for the light. Defaults to `0`, no penumbra, creating a hard light source|
-
-Must be called in all light emitters (i.e. children of `BULB_LIGHT_PARENT`) in their Create event.
-
-Penumbra size should be smaller than the smallest occluding instance. Penumbras will only be drawn in the [`BULB_MODE.SOFT_BM_ADD`](GML-Functions#bulb_renderercamera-ambientcolour-selflighting-mode-constructor) mode, otherwise shadows will always be hard.
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
 
 &nbsp;
+</details>
 
-### `bulb_set_as_occluder()`
+<details><summary><code>.RemoveFromRenderer(renderer)</code></summary>
+&nbsp;
 
 **Returns:** N/A (`undefined`)
 
-|Name|Datatype|Purpose|
-|----|--------|-------|
-|None|        |       |
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
 
-Must be called in all light occluders in their Create event. Please remember that all occluders must be a child object of either `BULB_STATIC_OCCLUDER_PARENT` or `BULB_DYNAMIC_OCCLUDER_PARENT` to be appropriately handled by Bulb.
+&nbsp;
+</details>
 
 &nbsp;
 
-### `bulb_occluder_add_edge(x1, y1, x2, y2)`
+### `BulbStaticOccluder(renderer)` ***constructor***
+
+**Constructor returns:** `BulbStaticOccluder` struct
+
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+The created struct has the following methods (click to expand):
+
+<details><summary><code>.AddEdge(x1, y1, x2, y2)</code></summary>
+&nbsp;
 
 **Returns:** N/A (`undefined`)
 
@@ -151,3 +176,83 @@ Must be called in all light occluders in their Create event. Please remember tha
 |`y2`|real          |y-coordinate of the second vertex of the edge|
 
 Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in the scope of an occluder ([see `bulb_set_as_occluder()`](GML-Functions#bulb_set_as_occluder)).
+
+&nbsp;
+</details>
+
+<details><summary><code>.AddToRenderer(renderer)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+&nbsp;
+</details>
+
+&nbsp;
+
+### `BulbDynamicOccluder(renderer)` ***constructor***
+
+**Constructor returns:** `BulbDynamicOccluder` struct
+
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+The created struct has the following methods (click to expand):
+
+<details><summary><code>.AddEdge(x1, y1, x2, y2)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype      |Purpose                                      |
+|----|--------------|---------------------------------------------|
+|`x1`|real          |x-coordinate of the first vertex of the edge |
+|`y1`|real          |y-coordinate of the first vertex of the edge |
+|`x2`|real          |x-coordinate of the second vertex of the edge|
+|`y2`|real          |y-coordinate of the second vertex of the edge|
+
+Adds an occlusion edge (a shadow-casting line) to an occluder. Must be called in the scope of an occluder ([see `bulb_set_as_occluder()`](GML-Functions#bulb_set_as_occluder)).
+
+&nbsp;
+</details>
+
+<details><summary><code>.ClearEdges()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+&nbsp;
+</details>
+
+<details><summary><code>.AddToRenderer(renderer)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+&nbsp;
+</details>
+
+<details><summary><code>.RemoveFromRenderer(renderer)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name      |Datatype                                                                   |Purpose                                                                              |
+|----------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Colour to use for fully shadowed (unlit) areas                                       |
+
+&nbsp;
+</details>
