@@ -28,7 +28,7 @@ The created struct has the following public member variables:
 
 |Variable       |Datatype|Purpose                                                                                                                                                                   |
 |---------------|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|`ambientColour`|integer |Colour to use for fully shadowed (unlit) areas                                                                                                                            |
+|`ambientColor` |integer |Colour to use for fully shadowed (unlit) areas                                                                                                                            |
 |`mode`         |integer |Rendering mode to use, from the `BULB_MODE` enum (see below)                                                                                                              |
 |`smooth`       |boolean |Whether to render lights with texture filtering on, smoothing out the resulting image                                                                                     |
 |`surfaceWidth` |real    |Width of the output surface. If set to a negative number, this value will automatically be replaced with the size of the rendering area when the renderer is next updated |
