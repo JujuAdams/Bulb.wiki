@@ -186,7 +186,7 @@ The created struct has the following methods (click to expand):
 |`x2`|real          |x-coordinate of the second vertex of the edge|
 |`y2`|real          |y-coordinate of the second vertex of the edge|
 
-Adds an occlusion edge (a shadow-casting line) to the occluder.
+Adds an occlusion edge (a shadow-casting line) to the occluder. For use with [self-lighting](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor), edges should be defined in a **clockwise** order.
 
 &nbsp;
 </details>
@@ -266,7 +266,7 @@ The created struct has the following methods (click to expand):
 |`x2`|real          |x-coordinate of the second vertex of the edge|
 |`y2`|real          |y-coordinate of the second vertex of the edge|
 
-Adds an occlusion edge (a shadow-casting line) to the occluder.
+Adds an occlusion edge (a shadow-casting line) to the occluder. For use with [self-lighting](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor), edges should be defined in a **clockwise** order.
 
 &nbsp;
 </details>
