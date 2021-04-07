@@ -128,6 +128,8 @@ Frees memory associated with the renderer struct (vertex buffers and a surface).
 
 &nbsp;
 
+&nbsp;
+
 ### `BulbLight(renderer, sprite, image, x, y)` ***constructor***
 
 **Constructor returns:** `BulbLight` struct
@@ -186,6 +188,8 @@ The created struct has the following methods (click to expand):
 
 &nbsp;
 </details>
+
+&nbsp;
 
 &nbsp;
 
@@ -272,7 +276,9 @@ Removes all edges from the occluder and prepares it for redefinition.
 Manually removing an occluder from a renderer is a relatively slow process and should be avoided where possible.
 
 &nbsp;
-</details>
+</details
+
+&nbsp;
 
 &nbsp;
 
