@@ -148,20 +148,21 @@ When created, a `BulbLight` will be added to the given renderer. A light can be 
 
 The created struct has the following public member variables:
 
-|Variable      |Datatype    |Purpose                                                                          |
-|--------------|------------|---------------------------------------------------------------------------------|
-|`sprite`      |sprite index|Sprite to draw for the light                                                     |
-|`image`       |real        |Image index of the given sprite to draw. Negative values are **not** supported   |
-|`x`           |real        |x-position of the light                                                          |
-|`y`           |real        |y-position of the light                                                          |
-|`xscale`      |real        |Horizontal scaling of the light                                                  |
-|`yscale`      |real        |Vertical scaling of the light                                                    |
-|`angle`       |real        |Rotation of the light                                                            |
-|`blend`       |integer     |Blend colour to use for the light                                                |
-|`alpha`       |real        |Transparency value for the light, from `0.0` (invisible) to `1.0` (fully visible)|
-|`visible`     |boolean     |Whether to draw the light at all                                                 |
-|`castShadows` |boolean     |Whether the light casts shadow. Not casting shadows is much faster!              |
-|`penumbraSize`|real        |Size of the penumbra when in using the `BULB_MODE.SOFT_BM_ADD` rendering mode    |
+|Variable      |Datatype      |Purpose                                                                                                                                                     |
+|--------------|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|`sprite`      |sprite index  |Sprite to draw for the light                                                                                                                                |
+|`image`       |real          |Image index of the given sprite to draw. Negative values are **not** supported                                                                              |
+|`x`           |real          |x-position of the light                                                                                                                                     |
+|`y`           |real          |y-position of the light                                                                                                                                     |
+|`xscale`      |real          |Horizontal scaling of the light                                                                                                                             |
+|`yscale`      |real          |Vertical scaling of the light                                                                                                                               |
+|`angle`       |real          |Rotation of the light                                                                                                                                       |
+|`blend`       |integer       |Blend colour to use for the light                                                                                                                           |
+|`alpha`       |real          |Transparency value for the light, from `0.0` (invisible) to `1.0` (fully visible)                                                                           |
+|`visible`     |boolean       |Whether to draw the light at all                                                                                                                            |
+|`castShadows` |boolean       |Whether the light casts shadow. Not casting shadows is much faster!                                                                                         |
+|`penumbraSize`|real          |Size of the penumbra when in using the `BULB_MODE.SOFT_BM_ADD` rendering mode                                                                               |
+|`bitmask`     |64-bit integer|Which groups of occluders to render for this light. [BulbMakeBitmask()](GML-Functions#bulbmakebitmaskgroup1-group2-group3-) can be used to generate bitmasks|
 
 The created struct has the following methods (click to expand):
 
@@ -209,15 +210,16 @@ When dynamic occluders are drawn is controlled, in part, by `BULB_DYNAMIC_OCCLUD
 
 The created struct has the following public member variables:
 
-|Variable     |Datatype|Purpose                                                                        |
-|-------------|--------|-------------------------------------------------------------------------------|
-|`visible`    |boolean |Whether to draw the occluder at all                                            |
-|`x`          |real    |x-position of the occluder                                                     |
-|`y`          |real    |x-position of the occluder                                                     |
-|`xscale`     |real    |Horizontal scaling of the occluder's edges, relative to its position           |
-|`yscale`     |real    |Vertical scaling of the occluder's edges, relative to its position             |
-|`angle`      |real    |Rotation of the occluder's edges, relative to its position                     |
-|`vertexArray`|array   |Array of edges, arranged as sequential sets of 4 coordinates (`x1, y1, x2, y2`)|
+|Variable     |Datatype      |Purpose                                                                                                                                           |
+|-------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+|`visible`    |boolean       |Whether to draw the occluder at all                                                                                                               |
+|`x`          |real          |x-position of the occluder                                                                                                                        |
+|`y`          |real          |x-position of the occluder                                                                                                                        |
+|`xscale`     |real          |Horizontal scaling of the occluder's edges, relative to its position                                                                              |
+|`yscale`     |real          |Vertical scaling of the occluder's edges, relative to its position                                                                                |
+|`angle`      |real          |Rotation of the occluder's edges, relative to its position                                                                                        |
+|`vertexArray`|array         |Array of edges, arranged as sequential sets of 4 coordinates (`x1, y1, x2, y2`)                                                                   |
+|`bitmask`    |64-bit integer|Which groups to include this occluder in. [BulbMakeBitmask()](GML-Functions#bulbmakebitmaskgroup1-group2-group3-) can be used to generate bitmasks|
 
 The created struct has the following methods (click to expand):
 
@@ -303,14 +305,15 @@ Static occluders are therefore much more performant than dynamic occluders, but 
 
 The created struct has the following public member variables:
 
-|Variable     |Datatype|Purpose                                                                        |
-|-------------|--------|-------------------------------------------------------------------------------|
-|`x`          |real    |x-position of the occluder                                                     |
-|`y`          |real    |x-position of the occluder                                                     |
-|`xscale`     |real    |Horizontal scaling of the occluder's edges, relative to its position           |
-|`yscale`     |real    |Vertical scaling of the occluder's edges, relative to its position             |
-|`angle`      |real    |Rotation of the occluder's edges, relative to its position                     |
-|`vertexArray`|array   |Array of edges, arranged as sequential sets of 4 coordinates (`x1, y1, x2, y2`)|
+|Variable     |Datatype      |Purpose                                                                                                                                           |
+|-------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+|`x`          |real          |x-position of the occluder                                                                                                                        |
+|`y`          |real          |x-position of the occluder                                                                                                                        |
+|`xscale`     |real          |Horizontal scaling of the occluder's edges, relative to its position                                                                              |
+|`yscale`     |real          |Vertical scaling of the occluder's edges, relative to its position                                                                                |
+|`angle`      |real          |Rotation of the occluder's edges, relative to its position                                                                                        |
+|`vertexArray`|array         |Array of edges, arranged as sequential sets of 4 coordinates (`x1, y1, x2, y2`)                                                                   |
+|`bitmask`    |64-bit integer|Which groups to include this occluder in. [BulbMakeBitmask()](GML-Functions#bulbmakebitmaskgroup1-group2-group3-) can be used to generate bitmasks|
 
 The created struct has the following methods (click to expand):
 
