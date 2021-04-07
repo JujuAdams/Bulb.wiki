@@ -417,3 +417,5 @@ Manually removing an occluder from a renderer is a relatively slow process and s
 |`[group2]`|boolean |Whether to include group 2 in the bitmask|
 |`[group3]`|boolean |Whether to include group 3 in the bitmask|
 |`...`     |boolean |*etc.*                                   |
+
+**Please note** that you may only have up to 64 groups when rendering via [`BulbRendererWithGroups()`](GML-Functions#bulbrendererwithgroupsambientcolour-mode-smooth-maxgroups-constructor) (and [`BulbRenderer()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) doesn't support groups at all).
