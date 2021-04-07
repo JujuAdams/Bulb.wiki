@@ -130,6 +130,27 @@ Frees memory associated with the renderer struct (vertex buffers and a surface).
 
 &nbsp;
 
+### `BulbRendererWithGroups(ambientColour, mode, smooth, maxGroups)` ***constructor***
+
+**Constructor returns:** `BulbRendererWithGroups` struct
+
+|Name           |Datatype|Purpose                                                                              |
+|---------------|--------|-------------------------------------------------------------------------------------|
+|`ambientColour`|integer |Colour to use for fully shadowed (unlit) areas                                       |
+|`mode`         |integer |Rendering mode to use, from the `BULB_MODE` enum (see below)                         |
+|`smooth`       |boolean |Whether to render lights with texture filtering on, smoothing out the resulting image|
+|`maxGroups`    |integer |The maximum number of groups to consider, between 1 and 64 (inclusive)               |
+
+This function constructs a renderer very similar to [above](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) and its available methods and variables are no different.
+
+However, `BulbRendererWithGroups()` controls rendering using groups of occluders instead of treating all lights as being blocked by all occluders. What group each light and occluder is in is controlled using their `bitmask` member variable (see below). Lights and occluders can be in multiple groups at the same time.
+
+**N.B.** There is a moderate performance penalty for rendering using groups.
+
+&nbsp;
+
+&nbsp;
+
 ### `BulbLight(renderer, sprite, image, x, y)` ***constructor***
 
 **Constructor returns:** `BulbLight` struct
@@ -294,7 +315,7 @@ Manually removing an occluder from a renderer is a relatively slow process and s
 
 When created, a `BulbStaticOccluder` will be added to the given renderer. An occluder can be added (and removed) from multiple renderers as you see fit.
 
-Static occluders differ from [dynamic occluders]() insofar that their edges, position, rotation, and scaling are only updated when either:
+Static occluders differ from [dynamic occluders]() insofar that their edges, position, rotation, scaling, and group are only updated when either:
 
 1. The renderer performs its very first update
 2. [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) is called for the renderer.
@@ -305,15 +326,15 @@ Static occluders are therefore much more performant than dynamic occluders, but 
 
 The created struct has the following public member variables:
 
-|Variable     |Datatype      |Purpose                                                                                                                                           |
-|-------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-|`x`          |real          |x-position of the occluder                                                                                                                        |
-|`y`          |real          |x-position of the occluder                                                                                                                        |
-|`xscale`     |real          |Horizontal scaling of the occluder's edges, relative to its position                                                                              |
-|`yscale`     |real          |Vertical scaling of the occluder's edges, relative to its position                                                                                |
-|`angle`      |real          |Rotation of the occluder's edges, relative to its position                                                                                        |
-|`vertexArray`|array         |Array of edges, arranged as sequential sets of 4 coordinates (`x1, y1, x2, y2`)                                                                   |
-|`bitmask`    |64-bit integer|Which groups to include this occluder in. [BulbMakeBitmask()](GML-Functions#bulbmakebitmaskgroup1-group2-group3-) can be used to generate bitmasks|
+|Variable     |Datatype      |Purpose                                                                                                                                                                                                                                                                                                                                              |
+|-------------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|`x`          |real          |x-position of the occluder                                                                                                                                                                                                                                                                                                                           |
+|`y`          |real          |x-position of the occluder                                                                                                                                                                                                                                                                                                                           |
+|`xscale`     |real          |Horizontal scaling of the occluder's edges, relative to its position                                                                                                                                                                                                                                                                                 |
+|`yscale`     |real          |Vertical scaling of the occluder's edges, relative to its position                                                                                                                                                                                                                                                                                   |
+|`angle`      |real          |Rotation of the occluder's edges, relative to its position                                                                                                                                                                                                                                                                                           |
+|`vertexArray`|array         |Array of edges, arranged as sequential sets of 4 coordinates (`x1, y1, x2, y2`)                                                                                                                                                                                                                                                                      |
+|`bitmask`    |64-bit integer|Which groups to include this occluder in. [BulbMakeBitmask()](GML-Functions#bulbmakebitmaskgroup1-group2-group3-) can be used to generate bitmasks. **N.B.** If you'd like to change what group a static occluder is in, you must call [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) on the renderer|
 
 The created struct has the following methods (click to expand):
 
@@ -391,4 +412,4 @@ Manually removing an occluder from a renderer is a relatively slow process and s
 |`[group1]`|boolean |Whether to include group 1 in the bitmask|
 |`[group2]`|boolean |Whether to include group 2 in the bitmask|
 |`[group3]`|boolean |Whether to include group 3 in the bitmask|
-|`...`     |boolean |*etc.*|
+|`...`     |boolean |*etc.*                                   |
