@@ -143,7 +143,7 @@ Frees memory associated with the renderer struct (vertex buffers and a surface).
 
 This function constructs a renderer very similar to [above](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor), and its available methods and variables are the same and behave in the same way.
 
-**Please note** that here is a moderate performance penalty for rendering using groups. Try to keep the maximum number of groups as small as possible.
+**Please note** that there is a moderate performance penalty for rendering using groups. Try to keep the maximum number of groups as small as possible.
 
 However, `BulbRendererWithGroups()` controls rendering using groups of occluders instead of treating all lights as being blocked by all occluders. What group each light and occluder is in is controlled by setting their `bitmask` member variable (see below).
 
