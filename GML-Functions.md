@@ -368,3 +368,18 @@ Manually removing an occluder from a renderer is a relatively slow process and s
 
 &nbsp;
 </details>
+
+&nbsp;
+
+&nbsp;
+
+### `BulbMakeBitmask([group1], [group2], [group3], ...)`
+
+**Returns:** 64-bit integer, the bitmask for the given series of boolean flags
+
+|Name      |Datatype|Purpose                                  |
+|----------|--------|-----------------------------------------|
+|`[group1]`|boolean |Whether to include group 1 in the bitmask|
+|`[group2]`|boolean |Whether to include group 2 in the bitmask|
+|`[group3]`|boolean |Whether to include group 3 in the bitmask|
+|`...`     |boolean |*etc.*|
