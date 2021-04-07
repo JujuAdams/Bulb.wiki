@@ -141,7 +141,7 @@ Frees memory associated with the renderer struct (vertex buffers and a surface).
 |`smooth`       |boolean |Whether to render lights with texture filtering on, smoothing out the resulting image|
 |`maxGroups`    |integer |The maximum number of groups to consider, between 1 and 64 (inclusive)               |
 
-This function constructs a renderer very similar to [above](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) and its available methods and variables are the same and behave in the same way.
+This function constructs a renderer very similar to [above](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor), and its available methods and variables are the same and behave in the same way.
 
 However, `BulbRendererWithGroups()` controls rendering using groups of occluders instead of treating all lights as being blocked by all occluders. What group each light and occluder is in is controlled using their `bitmask` member variable (see below). Lights and occluders can be in multiple groups at the same time.
 
