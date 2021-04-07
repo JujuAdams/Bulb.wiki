@@ -143,11 +143,11 @@ Frees memory associated with the renderer struct (vertex buffers and a surface).
 
 This function constructs a renderer very similar to [above](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor), and its available methods and variables are the same and behave in the same way.
 
+**N.B.** There is a moderate performance penalty for rendering using groups.
+
 However, `BulbRendererWithGroups()` controls rendering using groups of occluders instead of treating all lights as being blocked by all occluders. What group each light and occluder is in is controlled by setting their `bitmask` member variable (see below).
 
-Lights and occluders can be in multiple groups at the same time. By default, all lights render occluders from all groups. Additionally, by default, occluders are added in all groups.
-
-**N.B.** There is a moderate performance penalty for rendering using groups.
+Lights and occluders can be in multiple groups at the same time. By default, all lights render occluders from all groups. Additionally, by default, occluders are added in all groups. Please edit `BULB_DEFAULT_LIGHT_BITMASK`, `BULB_DEFAULT_STATIC_BITMASK`, and `BULB_DEFAULT_DYNAMIC_BITMASK` to adjust default group behaviour (found in `__BulbConfig()`).
 
 &nbsp;
 
