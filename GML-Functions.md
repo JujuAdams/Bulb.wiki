@@ -145,7 +145,7 @@ This function constructs a renderer very similar to [above](GML-Functions#bulbre
 
 However, `BulbRendererWithGroups()` controls rendering using groups of occluders instead of treating all lights as being blocked by all occluders. What group each light and occluder is in is controlled by setting their `bitmask` member variable (see below).
 
-**Please note** that there is a moderate performance penalty for rendering using groups. While the maximum possible number of groups is 64, try to keep the maximum number of groups as small as possible. If you don't need groups at all or need the best possible performance, please use [`BulbRenderer()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) instead.
+**Please note** that there is a moderate performance penalty for rendering using groups. While the maximum possible number of groups is 64, try to use as few groups as possible. If you don't need groups at all or need the best possible performance, please use [`BulbRenderer()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) instead.
 
 Lights and occluders can be in multiple groups at the same time. By default, all lights render occluders from all groups. Additionally, by default, occluders are added in all groups. Please edit `BULB_DEFAULT_LIGHT_BITMASK`, `BULB_DEFAULT_STATIC_BITMASK`, and `BULB_DEFAULT_DYNAMIC_BITMASK` to adjust default group behaviour (found in `__BulbConfig()`).
 
