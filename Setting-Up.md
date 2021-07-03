@@ -30,7 +30,7 @@ The following is a basic setup guide using a renderer without [groups](GML-Funct
 
 **1. Create a new room**
 
-Make sure that the room doesn't have a black background so you can see where the light is! All the objects we'll be added should also have an instance placed in your room.
+Make sure that the room has a white background so you can see where the light is! All the objects we'll be added should also have an instance placed in your room.
 
 &nbsp;
 
