@@ -75,7 +75,7 @@ renderer.Free();
 
 **5. Add a [light](GML-Functions#bulblightrenderer-sprite-image-x-y-constructor)**
 
-In a new object called `objLight` we create a Room Start event (which is guaranteed to execute after `objLightController`'s Create event). In this event we define a light that uses `sprLight` to determine how it looks.
+In a new object called `objLight` we create a Room Start event (which is guaranteed to execute after `objLightController`'s Create event). In this event we define a light that uses `sprLight` to determine how it looks (if you need a quick light sprite, you can grab [a test sprite](https://github.com/JujuAdams/Bulb/blob/master/sprites/sLight512/719fe171-a783-4aae-9fda-bdd9933d9ae4.png) from the Bulb repo).
 
 ```GML
 ///Room Start Event for objLight
