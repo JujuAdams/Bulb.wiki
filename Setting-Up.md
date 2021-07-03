@@ -56,6 +56,8 @@ renderer = new BulbRenderer(c_dkgray, BULB_MODE.HARD_BM_MAX, false);
 
 In the Draw End event for `objLightController` we update and draw the renderer. We use the Draw End event to ensure the lighting surface is drawn over the top of everything else. The `.Update()` call ensures what's on the lighting surface matches the game state, and the `.Draw()` call draws the renderer's lighting surface.
 
+*`.Update()` can be called in any event, but it's often convenient to execute it before drawing the lighting surface.*
+
 ```GML
 ///Draw End Event for objLightController
 
