@@ -109,7 +109,7 @@ occluder = new BulbDynamicOccluder(objLightController.renderer);
 occluder.x = x;
 occluder.y = y;
 
-//Define a very simple occluder that fits the bounding box of the player's sprite
+//Define a simple rectangular occluder that fits the bounding box of the player's sprite
 //Note that edge coordinates are relative to the occluder's x/y position
 //N.B. Don't forget to give objPlayer a sprite otherwise this code won't work!
 occluder.AddEdge(bbox_left  - x, bbox_top    - y, bbox_right - x, bbox_top    - y);
