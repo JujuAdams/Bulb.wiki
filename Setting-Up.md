@@ -30,64 +30,68 @@ The following is a basic setup guide using a renderer without [groups](GML-Funct
 
 1. Create a [renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)
 
-In the Create event of a controller instance, call [`BulbRenderer()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor). We'll choose 
+In a new object called `objLightController`, we create a Bulb renderer. We choose a dark (but not pitch black) ambient colour to demonstrate lighting, and we choose a basic [unsmoothed lighting mode](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor).
+
+```GML
+///Create Event for objLightController
+
+renderer = new BulbRenderer(c_dkgray, BULB_MODE.HARD_BM_MAX, false);
+```
 
 &nbsp;
 
 2. Call an update and draw method
 
-&nbsp;
+In the Draw End event for `objLightController` we update and draw the renderer. We use the Draw End event to ensure the lighting surface is drawn over the top of everything else. The `.Update()` call ensures what's on the lighting surface matches the game state, and the `.Draw()` call draws the renderer's lighting surface.
 
-3. Call the `.Free()` method
-
-
-
-&nbsp;
-
-4. Add lights
-
-Create a new object called `objLight`.
-
-&nbsp;
-
-5. Add an occluder
-
-&nbsp;
-
-&nbsp;
-
-
+*If you're using a camera/view in your room you may instead want to use `.UpdateFromCamera()` and specify the top-left corner of the camera as the draw coordinates for `.Draw()`.*
 
 ```GML
-///Create Event for objController
-
-renderer = new BulbRenderer(c_dkgray, BULB_MODE.HARD_BM_MAX, false);
-```
-
-```GML
-///Draw Event for objController
+///Draw End Event for objLightController
 
 renderer.Update(0, 0, room_width, room_height);
 renderer.Draw(0, 0);
 ```
 
+&nbsp;
+
+3. Call the `.Free()` method
+
+In `objLightController`'s Clean Up Event we call the all-important `.Free()` method to ensure we don't have a memory leak.
+
 ```GML
-///Clean Up Event for objController
+///Clean Up Event for objLightController
 
 renderer.Free();
 ```
 
+&nbsp;
+
+4. Add a light
+
+In a new object called `objLight` we create a Room Start event (which is guaranteed to execute after `objLightController`'s Create event). In this event we define a light that uses `sprLight` to determine how it looks.
+
 ```GML
 ///Room Start Event for objLight
 
-light = new BulbLight(objController.renderer, sprLight, 0, x, y);
+light = new BulbLight(objLightController.renderer, sprLight, 0, x, y);
 ```
+
+&nbsp;
+
+5. Add an occluder
+
+In a new object called `objPlayer` we create a Room Start event (which is guaranteed to execute after `objLightController`'s Create event). In this event we create an occluder and define the shadow-casting edges for that occluder. In the Step event of `objPlayer` we add some basic movement code and move the occluder to match the player's position.
+
+The code below uses `objPlayer`'s bounding box. For this to work, `objPlayer` must be given a sprite.
+
+*Please note that for Bulb's [self-lighting modes]() occluder edges should be defined in a **clockwise** direction. It's good practice to stick to this convention even if you're not using self-lighting.*
 
 ```GML
 ///Room Start Event for objPlayer
 
 //Create a new occluder that the player will use to block light
-occluder = new BulbDynamicOccluder(objController.renderer);
+occluder = new BulbDynamicOccluder(objLightController.renderer);
 
 //Move the occluder on top of the player
 occluder.x = x;
@@ -95,6 +99,7 @@ occluder.y = y;
 
 //Define a very simple occluder that fits the bounding box of the player's sprite
 //Note that edge coordinates are relative to the occluder's x/y position
+//N.B. Don't forget to give objPlayer a sprite otherwise this code won't work!
 occluder.AddEdge(bbox_left  - x, bbox_top    - y);
 occluder.AddEdge(bbox_right - x, bbox_top    - y);
 occluder.AddEdge(bbox_right - x, bbox_bottom - y);
@@ -104,7 +109,11 @@ occluder.AddEdge(bbox_left  - x, bbox_bottom - y);
 ```GML
 ///Step Event for objPlayer
 
-//Add movement code here
+//Move the player
+x += 4*(keyboard_check(vk_right) - keyboard_check(vk_left));
+y += 4*(keyboard_check(vk_down) - keyboard_check(vk_up));
+
+//Update the position of the occluder to match this instance's position
 occluder.x = x;
 occluder.y = y;
 ```
