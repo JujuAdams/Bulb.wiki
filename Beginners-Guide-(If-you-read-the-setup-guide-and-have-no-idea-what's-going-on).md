@@ -1,0 +1,1 @@
+Bulb works similarly to Gm's 
