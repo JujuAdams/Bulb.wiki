@@ -259,6 +259,32 @@ The created struct has the following methods (click to expand):
 &nbsp;
 </details>
 
+<details><summary><code>.RemoveFromRenderer(renderer)</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name      |Datatype                                                                   |Purpose                            |
+|----------|---------------------------------------------------------------------------|-----------------------------------|
+|`renderer`|[renderer](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor)|Renderer to removed this light from|
+
+&nbsp;
+</details>
+
+<details><summary><code>.Destroy()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Instantly destroys the light and prevents it from being drawn.
+
+&nbsp;
+</details>
+
 &nbsp;
 
 &nbsp;
@@ -347,7 +373,21 @@ Removes all edges from the occluder and prepares it for redefinition.
 Manually removing an occluder from a renderer is a relatively slow process and should be avoided where possible.
 
 &nbsp;
-</details
+</details>
+
+<details><summary><code>.Destroy()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Instantly destroys the occluder and prevents it from casting shadows.
+
+&nbsp;
+</details>
 
 &nbsp;
 
@@ -443,6 +483,20 @@ Removes all edges from the occluder and prepares it for redefinition.
 Manually removing an occluder from a renderer is a relatively slow process and should be avoided where possible.
 
 **Please note** that removing a static occluder will not affect a renderer's output until [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) is called for that renderer.
+
+&nbsp;
+</details>
+
+<details><summary><code>.Destroy()</code></summary>
+&nbsp;
+
+**Returns:** N/A (`undefined`)
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Destroys the occluder. The occluder will be removed from a renderer the next time you call [`.RefreshStaticOccluders()`](GML-Functions#bulbrendererambientcolour-mode-smooth-constructor) for that renderer.
 
 &nbsp;
 </details>
